@@ -1,16 +1,14 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
-const { Schema, model } = mongoose;
-
-const userSchema = new Schema(
+const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
 
     email: {
       type: String,
       required: true,
-      unique: true,          // ✅ unique index
+      unique: true,
       lowercase: true,
       trim: true,
     },
@@ -18,30 +16,30 @@ const userSchema = new Schema(
     phone: {
       type: String,
       required: true,
-      unique: true,          // ✅ now also unique
+      unique: true,
       trim: true,
     },
 
-    password: { type: String, required: true, minlength: 6 },
+    password: {
+      type: String,
+      required: true,
+      minlength: 6,
+      select: false,
+    },
 
     role: {
       type: String,
-      enum: ["admin"],
+      enum: ["admin", "user"],
       default: "admin",
     },
   },
   { timestamps: true }
 );
 
-// Optional: ensure indexes
-userSchema.index({ email: 1 }, { unique: true });
-userSchema.index({ phone: 1 }, { unique: true });
-
-// Hash password
+// Hash password ONCE
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
+  this.password = await bcrypt.hash(this.password, 10);
   next();
 });
 
@@ -49,4 +47,4 @@ userSchema.methods.comparePassword = function (candidate) {
   return bcrypt.compare(candidate, this.password);
 };
 
-export const User = model("User", userSchema);
+export const User = mongoose.model("User", userSchema);

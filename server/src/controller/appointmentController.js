@@ -1,11 +1,11 @@
 // server/src/controller/appointmentController.js
 import { Appointment } from "../models/Appointment.js";
-import { User } from "../models/User.js";   // 👈 ADD THIS LINE
+import { User } from "../models/User.js";
 
-/**
- * POST /api/appointments
- * Create a new appointment (PUBLIC: no auth required)
- */
+/* =====================================================
+   POST /api/appointments
+   Create appointment (PUBLIC + AUTH USERS)
+===================================================== */
 export const createAppointment = async (req, res) => {
   try {
     const {
@@ -18,7 +18,7 @@ export const createAppointment = async (req, res) => {
       message,
     } = req.body;
 
-    // basic validation
+    // 🔹 Basic validation
     if (!patientName || !phone || !preferredDate || !timeSlot) {
       return res.status(400).json({
         success: false,
@@ -27,7 +27,7 @@ export const createAppointment = async (req, res) => {
       });
     }
 
-    // Ensure we pass a proper Date object (avoids CastError)
+    // 🔹 Validate date
     const prefDate = new Date(preferredDate);
     if (isNaN(prefDate.getTime())) {
       return res.status(400).json({
@@ -37,23 +37,24 @@ export const createAppointment = async (req, res) => {
     }
 
     // 🔹 Decide which user to attach
-    // let userId = req.user?._id || null;
+    let userId = req.user?._id || null;
 
-    // if (!userId) {
-    //   // No logged-in user (public form) → attach to an admin user
-    //   const adminUser = await User.findOne({ role: "admin" }).select("_id");
-    //   if (!adminUser) {
-    //     return res.status(500).json({
-    //       success: false,
-    //       message:
-    //         "No admin user found to assign appointments. Please create an admin user first.",
-    //     });
-    //   }
-    //   userId = adminUser._id;
-    // }
+    // If public (not logged in), attach to ADMIN
+    if (!userId) {
+      const adminUser = await User.findOne({ role: "admin" }).select("_id");
+      if (!adminUser) {
+        return res.status(500).json({
+          success: false,
+          message:
+            "No admin user found. Please create an admin user first.",
+        });
+      }
+      userId = adminUser._id;
+    }
 
+    // 🔹 Create appointment
     const appt = await Appointment.create({
-      // user: userId, // ✅ always present now
+      user: userId, // ✅ CRITICAL FIX
       patientName,
       phone,
       email,
@@ -61,40 +62,40 @@ export const createAppointment = async (req, res) => {
       preferredDate: prefDate,
       timeSlot,
       message,
-      // status default "Pending" from schema
     });
-
-    const obj = appt.toObject();
-    obj.date = obj.preferredDate;
-    obj.time = obj.timeSlot;
 
     return res.status(201).json({
       success: true,
       message: "Appointment created successfully",
-      appointment: obj,
+      appointment: {
+        ...appt.toObject(),
+        date: appt.preferredDate,
+        time: appt.timeSlot,
+      },
     });
   } catch (err) {
     console.error("createAppointment error:", err);
     return res.status(500).json({
       success: false,
-      message: err.message,
+      message: "Server error",
     });
   }
 };
 
-/**
- * GET /api/appointments/my
- * Get appointments of logged-in user (patient)
- */
+/* =====================================================
+   GET /api/appointments/my
+   Get appointments of logged-in user
+===================================================== */
 export const getMyAppointments = async (req, res) => {
   try {
     if (!req.user) {
-      return res.status(401).json({ message: "Unauthorized" });
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
     }
 
-    const userId = req.user._id;
-
-    const appts = await Appointment.find({ user: userId })
+    const appts = await Appointment.find({ user: req.user._id })
       .sort({ preferredDate: 1, createdAt: -1 })
       .lean();
 
@@ -105,30 +106,36 @@ export const getMyAppointments = async (req, res) => {
     }));
 
     return res.json({
+      success: true,
       appointments: formatted,
       total: formatted.length,
     });
   } catch (err) {
     console.error("getMyAppointments error:", err);
-    return res.status(500).json({ message: "Server error" });
+    return res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
   }
 };
 
-/**
- * GET /api/appointments  (ADMIN)
- */
+/* =====================================================
+   GET /api/appointments  (ADMIN)
+===================================================== */
 export const getAllAppointments = async (req, res) => {
   try {
-    const role = String(req.user?.role || "").toLowerCase();
-    if (role !== "admin") {
-      return res.status(403).json({ message: "Admin access only" });
+    if (req.user?.role !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Admin access only",
+      });
     }
 
     const { status, from, to } = req.query;
     const query = {};
 
     if (status) {
-      query.status = status; // "Pending" / "Confirmed" / "Cancelled"
+      query.status = status;
     }
 
     if (from || to) {
@@ -153,22 +160,25 @@ export const getAllAppointments = async (req, res) => {
     }));
 
     return res.json({
+      success: true,
       appointments: formatted,
       total: formatted.length,
     });
   } catch (err) {
     console.error("getAllAppointments error:", err);
-    return res.status(500).json({ message: "Server error" });
+    return res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
   }
 };
 
-/**
- * PATCH /api/appointments/:id/status  (ADMIN)
- */
+/* =====================================================
+   PATCH /api/appointments/:id/status  (ADMIN)
+===================================================== */
 export const updateAppointmentStatus = async (req, res) => {
   try {
-    const role = String(req.user?.role || "").toLowerCase();
-    if (role !== "admin") {
+    if (req.user?.role !== "admin") {
       return res.status(403).json({
         success: false,
         message: "Admin access only",
@@ -179,7 +189,6 @@ export const updateAppointmentStatus = async (req, res) => {
     const { status } = req.body;
 
     const validStatuses = ["pending", "confirmed", "completed", "cancelled", "canceled"];
-
     if (!status || !validStatuses.includes(status.toLowerCase())) {
       return res.status(400).json({
         success: false,
@@ -187,9 +196,10 @@ export const updateAppointmentStatus = async (req, res) => {
       });
     }
 
-    // normalize spelling/case
     const normalized =
-      status.toLowerCase() === "canceled" ? "Cancelled" : status[0].toUpperCase() + status.slice(1).toLowerCase();
+      status.toLowerCase() === "canceled"
+        ? "Cancelled"
+        : status[0].toUpperCase() + status.slice(1).toLowerCase();
 
     const appt = await Appointment.findByIdAndUpdate(
       id,
@@ -204,7 +214,7 @@ export const updateAppointmentStatus = async (req, res) => {
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       message: "Status updated successfully",
       appointment: {
@@ -215,7 +225,7 @@ export const updateAppointmentStatus = async (req, res) => {
     });
   } catch (err) {
     console.error("updateAppointmentStatus error:", err);
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Server error",
     });
