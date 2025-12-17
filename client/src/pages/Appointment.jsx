@@ -174,7 +174,7 @@ export default function Appointment() {
                       HELPLINE
                     </p>
                     <p className="mt-0.5 text-sm font-semibold">
-                      +91-98765-43210
+                      +91 8309539152
                     </p>
                   </div>
                   <div className="rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-medium flex items-center gap-1.5">
@@ -366,7 +366,7 @@ export default function Appointment() {
                     <div className="text-[11px] sm:text-xs text-gray-500 text-center sm:text-right">
                       Need urgent help? Call{" "}
                       <span className="font-semibold text-pink-700">
-                        +91-98765-43210
+                        +91 8309539152
                       </span>
                     </div>
                   </div>

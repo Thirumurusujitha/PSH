@@ -25,26 +25,26 @@ const DOCTORS = [
     name: "Dr. T. Pavithra",
     role: "Interventional Consultant Radiologist & Founding Director",
     qualification: "MBBS, MD (Radiodiagnosis)",
-    img: "https://www.ankurahospitals.com/wp-content/uploads/2025/08/Dr.-T.-Pavithra-Tirupati.jpg",
+    img: "/photos/Pavithra.jpeg",
   },
   {
     name: "Dr. A. Dinesh Reddy",
-    role: "Head – Dept. of Emergency Medicine & Medical Director",
-    qualification: "MBBS; MRCS(UK), FRCEM(UK), FACEE (EM-India)",
-    img: "/photos/doc2.png",
+    role: "Pediatric Intensivist & Neonatologist & Founding Director",
+    qualification: "MBBs, DCH, DNB(pediatrics, FPIC)",
+    img: "/photos/Dinesh _doctor.jpeg",
   },
-  {
-    name: "Dr. J. Rajashekar Reddy",
-    role: "Consultant General Physician & Diabetologist",
-    qualification: "MBBS, MD (General Medicine)",
-    img: "/photos/doc3.png",
-  },
-  {
-    name: "Dr. Anitha Prasad",
-    role: "Consultant Pulmonologist & Sleep Medicine Specialist",
-    qualification: "MBBS, DNB",
-    img: "/photos/doc4.webp",
-  },
+  // {
+  //   name: "Dr. J. Rajashekar Reddy",
+  //   role: "Consultant General Physician & Diabetologist",
+  //   qualification: "MBBS, MD (General Medicine)",
+  //   img: "/photos/doc3.png",
+  // },
+  // {
+  //   name: "Dr. Anitha Prasad",
+  //   role: "Consultant Pulmonologist & Sleep Medicine Specialist",
+  //   qualification: "MBBS, DNB",
+  //   img: "/photos/doc4.webp",
+  // },
 ];
 
 const FALLBACK = "/images/doctors/placeholder.jpg";
@@ -59,7 +59,7 @@ function DoctorsGrid() {
       viewport={{ once: true, margin: "-80px" }}
       variants={stagger}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Heading */}
         <motion.div
           className="text-center max-w-3xl mx-auto mb-10"

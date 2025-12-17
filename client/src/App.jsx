@@ -34,6 +34,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import AdminHeader from "./components/AdminHeader.jsx";
+import GeneralSurgery from "./pages/GeneralSurgery.jsx";
 
 /* ------------ Layout that can see the current route ------------ */
 function AppLayout() {
@@ -58,6 +59,7 @@ function AppLayout() {
         <Route path="/PediatricOrthopedics" element={<PediatricOrthopedics />} />
         <Route path="/GeneralMedicine" element={<GeneralMedicine />} />
         <Route path="/PlasticSurgery" element={<PlasticSurgery />} />
+        <Route path="/GeneralSurgery" element={<GeneralSurgery />} />
         <Route
           path="/ObstetricsGynecology"
           element={<ObstetricsGynecology />}

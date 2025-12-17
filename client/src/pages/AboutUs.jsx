@@ -64,6 +64,8 @@ export default function AboutUs() {
     "Pediatrics – Complete child healthcare from preventive to advanced treatment.",
     "Obstetrics & Gynecology – Safe deliveries, surgeries, and reproductive health.",
     "Radiology – State-of-the-art imaging and diagnostics.",
+    "General Medicine – Advanced laboratory testing and evidence-based clinical care.",
+    "General Surgery – Emergency and elective surgeries with patient safety as priority.",
     "Pediatric Surgery – Specialized surgical care for infants and children.",
     "Plastic Surgery – Reconstructive and cosmetic procedures.",
     "Orthopedics – Bone and joint care, trauma management, and rehabilitation.",

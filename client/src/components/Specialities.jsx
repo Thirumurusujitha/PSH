@@ -39,7 +39,7 @@ export default function Specialities() {
   return (
     <section
       id="specialities"
-      className="bg-pink-50/40 border-y border-pink-100 py-10 sm:py-12"
+      className="bg-pink-50/40 border-y border-pink-100 py-4 sm:py-6"
     >
       <div className="max-w-7xl mx-auto px-4">
         {/* Title */}
