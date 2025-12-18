@@ -22,7 +22,7 @@ export default function PavithraReddy() {
           className="relative"
         >
           <img
-            src="/photos/jahnavi.webp"
+            src="/photos/Pavithra.jpeg"
             alt="Dr. T Pavithra Reddy"
             className="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover
                        shadow-[0_18px_40px_-18px_rgba(236,72,153,0.45)]

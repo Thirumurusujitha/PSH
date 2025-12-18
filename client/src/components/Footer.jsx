@@ -69,7 +69,7 @@ export default function Footer() {
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.1.36 2.28.55 3.5.55a1 1 0 011 1V21a1 1 0 01-1 1C10.07 22 2 13.93 2 3a1 1 0 011-1h3.5a1 1 0 011 1c0 1.22.19 2.4.55 3.5a1 1 0 01-.24 1.01l-2.2 2.2z" />
               </svg>
-              +91 98765 43210
+              +91 8309539152
             </a>
           </motion.div>
 
@@ -100,11 +100,15 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               {[
-                { to: "/gynecology", label: "Gynecology" },
                 { to: "/pediatrics", label: "Pediatrics" },
-                { to: "/fertility-care", label: "Fertility Care" },
-                { to: "#facilities", label: "General Medicine" },
-                { to: "#facilities", label: "Diagnostics" },
+                { to: "/gynecology", label: "Obstretics and Gynecology" },
+                { to: "/radiology", label: "Radiology" },
+                { to: "/GeneralMedicine", label: "General Medicine" },
+                { to: "/GeneralSurgery", label: "General Surgery" },
+                { to: "/PediatricSurgery", label: "Pediatric Surgery" },
+                { to: "/PlasticSurgery", label: "Plastic Surgery" },
+                { to: "/PediatricOrthopedics", label: "Orthopedics" },
+
               ].map((s, i) => (
                 <motion.li key={i} variants={fadeUp} transition={tr(0.6, i * 0.1)}>
                   <Link to={s.to} className="hover:text-pink-700">
@@ -123,16 +127,16 @@ export default function Footer() {
             <p className="text-sm mb-2">
               <span className="font-medium">Address:</span>
               <br />
-              45/1, Bairagi Patteda, Tirupati, Andhra Pradesh, India.
+              19-8-209/r,Hathiramji Colony,Bairagipatteda,Tirupati,Andhra Pradesh 517501
             </p>
             <p className="text-sm mb-4">
               <span className="font-medium">Email:</span>
               <br />
               <a
-                href="mailto:info@pavithrahospital.com"
+                href="mailto:pavithramedic"
                 className="text-pink-700 hover:text-pink-800"
               >
-                care@pavithrahospital.com
+                pavithramedicaresolutions@gmail.com
               </a>
             </p>
             <motion.div

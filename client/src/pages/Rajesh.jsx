@@ -22,7 +22,7 @@ export default function DineshReddy() {
           className="relative"
         >
           <img
-            src="/photos/rajesh.jpg"
+            src="/photos/Dinesh _doctor.jpeg"
             alt="Dr. A Dinesh Reddy"
             className="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover
                        shadow-[0_18px_40px_-18px_rgba(236,72,153,0.45)]

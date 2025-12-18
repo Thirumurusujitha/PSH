@@ -29,13 +29,13 @@ const FACILITIES = [
     Icon: FaHeartbeat,
   },
   {
-    label: "ICU / NICU",
+    label: "ICU / NICU ",
     desc: "Advanced intensive care",
     Icon: FaBaby,
   },
   {
     label: "Operation Theatres",
-    desc: "Modular OT with laminar flow",
+    desc: "Modular OT Services",
     Icon: FaProcedures,
   },
   {
@@ -55,7 +55,7 @@ export default function FacilitiesMotionSection() {
       viewport={{ once: true, margin: "-80px" }}
       variants={stagger}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Heading */}
         <motion.div
           className="text-center max-w-3xl mx-auto mb-10"

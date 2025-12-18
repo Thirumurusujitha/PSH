@@ -38,7 +38,7 @@ const FACILITIES = [
   { icon: FaPills, title: "Pharmacy",
     desc: "In-house pharmacy with verified medicines & patient counseling." },
   { icon: FaSyringe, title: "Modular OT",
-    desc: "Laminar airflow OTs, sterile zones & modern anesthesia systems." },
+    desc: "Modular OT, sterile zones & modern anesthesia systems." },
   { icon: FaBaby, title: "Labour Room",
     desc: "Well-equipped labour suites with fetal monitoring & neonatal support." },
 ];
