@@ -185,7 +185,7 @@ export default function Home() {
       </section>
 
       {/* ============================== CTAs =============================== */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-4 sm:py-6 bg-white">
         <HomeCTAs
           containerClass="max-w-6xl mx-auto px-4 sm:px-6"
           gridClass="grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8"
@@ -195,17 +195,17 @@ export default function Home() {
       </section>
 
       {/* =========================== SPECIALITIES ========================= */}
-      <section className="py-6 sm:py-10 bg-pink-50/40 border-y border-pink-100/60">
+      <section className="py-4 sm:py-6 bg-pink-50/40 border-y border-pink-100/60">
         <Specialities />
       </section>
 
       {/* =========================== DOCTORS CTA ========================== */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-4 sm:py-6 bg-white">
         <DoctorsGrid />
       </section>
 
       {/* =========================== FACILITIES =========================== */}
-      <section className="py-10 sm:py-12 bg-pink-50/40">
+      <section className="py-4 sm:py-6 bg-pink-50/40">
         <FacilitiesMotionSection />
       </section>
 

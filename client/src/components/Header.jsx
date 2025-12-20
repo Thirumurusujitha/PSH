@@ -240,15 +240,18 @@ function MobileDrawer({ open, onClose, phone, specialities, doctors }) {
 /* ---------------------------- Main Header ---------------------------- */
 export default function Header({
   logoSrc = "/photos/logo.jpeg",
-  phone = "+91 98765 43210",
+  phone = "+91 8309539152",
   specialities = [
     { label: "Pediatrics", href: "/pediatrics" },
     { label: "Obstetrics & Gynecology", href: "/ObstetricsGynecology" },
     { label: "Radiology", href: "/radiology" },
-    { label: "Pediatric Surgery", href: "/PediatricSurgery" },
-    { label: "Pediatric Orthopedics", href: "/PediatricOrthopedics" },
-    { label: "Plastic Surgery", href: "/PlasticSurgery" },
     { label: "General Medicine", href: "/GeneralMedicine" },
+    { label: "General Surgery", href: "/GeneralSurgery" },
+    { label: "Pediatric Surgery", href: "/PediatricSurgery" },
+    { label: "Plastic Surgery", href: "/PlasticSurgery" },
+    { label: "Orthopedics", href: "/PediatricOrthopedics" },
+    
+    
     
   ],
   doctors = [

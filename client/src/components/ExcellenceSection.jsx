@@ -69,7 +69,7 @@ export default function ExcellenceSection() {
               className="rounded-[32px] overflow-hidden shadow-[0_30px_80px_rgba(15,23,42,0.4)]"
             >
              <img
-  src="/photos/hospital_photo.webp"
+  src="/photos/Hospital_inside.jpg"
   alt="Pavithra Speciality Hospital building"
   className="w-full aspect-[9/16] max-h-[520px] object-cover"
 />

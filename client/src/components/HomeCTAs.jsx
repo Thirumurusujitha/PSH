@@ -84,7 +84,7 @@ export default function HomeCTAs({
   };
 
   return (
-    <section className="relative py-10 sm:py-12 md:py-14">
+    <section className="relative py-4 sm:py-8 md:py-8">
       {/* soft hospital background */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-pink-50 via-white to-sky-50" />
 
