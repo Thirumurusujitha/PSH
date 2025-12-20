@@ -36,6 +36,8 @@ import AdminDashboard from "./pages/AdminDashboard.jsx";
 import AdminHeader from "./components/AdminHeader.jsx";
 import GeneralSurgery from "./pages/GeneralSurgery.jsx";
 
+import ScrollToTop from "./components/ScrollToTop";
+
 /* ------------ Layout that can see the current route ------------ */
 function AppLayout() {
   const location = useLocation();
@@ -48,6 +50,7 @@ function AppLayout() {
     <>
       {/* Header (switch between normal & admin) */}
       {isAdminRoute ? <AdminHeader /> : <Header />}
+       <ScrollToTop /> {/* ✅ THIS FIXES THE ISSUE */}
 
       {/* Page content */}
       <Routes>

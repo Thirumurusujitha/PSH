@@ -49,10 +49,10 @@ export default function AdminHeader({
               className="h-14 w-auto md:h-16 object-contain"
             />
             <div className="flex flex-col justify-center leading-tight -ml-3 md:ml-0">
-              <span className="text-lg md:text-xl lg:text-2xl font-bold text-pink-700">
+              <span className="text-lg md:text-xl lg:text-2xl font-bold text-purple-800">
                 Pavithra
               </span>
-              <span className="text-sm md:text-base lg:text-lg font-bold text-gray-900 whitespace-nowrap">
+              <span className="text-sm md:text-base lg:text-lg font-bold text-pink-700 whitespace-nowrap">
                 Speciality Hospital
               </span>
             </div>

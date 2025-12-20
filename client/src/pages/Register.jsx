@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { registerApi } from "../api/authApi";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { Eye, EyeOff } from "lucide-react"; // or react-icons if you prefer
 
 const AdminRegister = () => {
   const [form, setForm] = useState({

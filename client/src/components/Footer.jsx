@@ -83,6 +83,7 @@ export default function Footer() {
                 { to: "/doctors", label: "Our Doctors" },
                 { to: "/facilities", label: "Facilities" },
                 { to: "/contact", label: "Contact Us" },
+                { to: "/login", label: "Admin" },
               ].map((l, i) => (
                 <motion.li key={i} variants={fadeUp} transition={tr(0.6, i * 0.1)}>
                   <Link to={l.to} className="hover:text-pink-700">
