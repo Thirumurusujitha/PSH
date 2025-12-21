@@ -22,16 +22,62 @@ const cardPop = {
   hover: { scale: 1.02, y: -4, transition: { duration: 0.3 } },
 };
 
+// const SPECIALITIES = [
+//   { label: "Pediatrics", to: "/pediatrics", img: "/photos/pediatric.jpg" },
+//   { label: "Radiology", to: "/radiology", img: "/photos/radiology.webp" },
+//   { label: "Pediatric Surgery", to: "/PediatricSurgery", img: "/photos/pediatric-surgery.webp" },
+//   { label: "Pediatric Orthopedics", to: "/PediatricOrthopedics", img: "/photos/orthopedics.jpg" },
+//   { label: "Plastic Surgery", to: "/PlasticSurgery", img: "/photos/plastic-beauty.jpg" },
+//   { label: "General Medicine", to: "/GeneralMedicine", img: "/photos/general-medecine.webp" },
+//   { label: "Obstetrics & Gynecology", to: "/ObstetricsGynecology", img: "/photos/obstetrician-gynecologist.webp" },
+//   { label: "Obstetrics & Gynecology", to: "/ObstetricsGynecology", img: "/photos/obstetrician-gynecologist.webp" },
+// ];
+
+
 const SPECIALITIES = [
   { label: "Pediatrics", to: "/pediatrics", img: "/photos/pediatric.jpg" },
+
+  {
+    label: "Obstetrics and Gynecology",
+    to: "/ObstetricsGynecology",
+    img: "/photos/obstetrician-gynecologist.webp",
+  },
+
   { label: "Radiology", to: "/radiology", img: "/photos/radiology.webp" },
-  { label: "Pediatric Surgery", to: "/PediatricSurgery", img: "/photos/pediatric-surgery.webp" },
-  { label: "Pediatric Orthopedics", to: "/PediatricOrthopedics", img: "/photos/orthopedics.jpg" },
-  { label: "Plastic Surgery", to: "/PlasticSurgery", img: "/photos/plastic-beauty.jpg" },
-  { label: "General Medicine", to: "/GeneralMedicine", img: "/photos/general-medecine.webp" },
-  { label: "Obstetrics & Gynecology", to: "/ObstetricsGynecology", img: "/photos/obstetrician-gynecologist.webp" },
-  { label: "Obstetrics & Gynecology", to: "/ObstetricsGynecology", img: "/photos/obstetrician-gynecologist.webp" },
+
+  {
+    label: "General Medicine",
+    to: "/GeneralMedicine",
+    img: "/photos/general-medecine.webp",
+  },
+
+  {
+    label: "General Surgery",
+    to: "/GeneralSurgery",
+    img: "/photos/general_surgery.jpg",
+  },
+
+  {
+    label: "Pediatric Surgery",
+    to: "/PediatricSurgery",
+    img: "/photos/pediatric-surgery.webp",
+  },
+
+  {
+    label: "Plastic Surgery",
+    to: "/PlasticSurgery",
+    img: "/photos/plastic-beauty.jpg",
+  },
+
+  {
+    label: "Orthopedics",
+    to: "/PediatricOrthopedics",
+    img: "/photos/orthopedics.jpg",
+  },
 ];
+
+
+
 
 const FALLBACK_IMG = "/images/specialities/placeholder.svg";
 
