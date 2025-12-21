@@ -2,6 +2,9 @@
 import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { bookAppointmentApi } from "../api/appointmentApi";
+import { useNavigate } from "react-router-dom";
+
+
 
 const initialForm = {
   fullName: "",
@@ -18,6 +21,8 @@ export default function Appointment() {
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const navigate = useNavigate();
+
 
   // for date min (today)
   const todayStr = useMemo(
@@ -56,11 +61,14 @@ export default function Appointment() {
       };
 
       await bookAppointmentApi(payload);
-
-      setSuccessMsg(
-        "Your appointment request has been submitted. Our team will contact you shortly."
-      );
       setForm(initialForm);
+      // Redirect to success page
+      navigate("/appointment-success");
+
+      // setSuccessMsg(
+      //   "Your appointment request has been submitted. Our team will contact you shortly."
+      // );
+      // setForm(initialForm);
     } catch (err) {
       console.error(err);
       setErrorMsg(
@@ -235,7 +243,7 @@ export default function Appointment() {
                       type="tel"
                       name="phone"
                       required
-                      placeholder="e.g. 98765 43210"
+                      placeholder="Enter your phone number"
                       value={form.phone}
                       onChange={handleChange}
                       className="border border-gray-200 rounded-xl px-3.5 py-2.5 w-full text-sm outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300 transition"
@@ -254,7 +262,7 @@ export default function Appointment() {
                   <input
                     type="email"
                     name="email"
-                    placeholder="you@example.com"
+                    placeholder="Enter your email"
                     value={form.email}
                     onChange={handleChange}
                     className="border border-gray-200 rounded-xl px-3.5 py-2.5 w-full text-sm outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300 transition"

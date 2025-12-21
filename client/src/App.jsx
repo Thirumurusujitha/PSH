@@ -37,6 +37,7 @@ import AdminHeader from "./components/AdminHeader.jsx";
 import GeneralSurgery from "./pages/GeneralSurgery.jsx";
 
 import ScrollToTop from "./components/ScrollToTop";
+import AppointmentSuccess from "./pages/AppointmentSuccess";
 
 /* ------------ Layout that can see the current route ------------ */
 function AppLayout() {
@@ -75,6 +76,7 @@ function AppLayout() {
         <Route path="/about" element={<AboutUs />} />
         <Route path="/about-pavithra" element={<AboutPavithra />} />
         <Route path="/appointment" element={<Appointment />} />
+        <Route path="/appointment-success" element={<AppointmentSuccess />} />
         <Route path="/teleconsultation" element={<TeleConsultation />} />
         {/* Admin/auth pages */}
         <Route path="/register" element={<Register />} />
