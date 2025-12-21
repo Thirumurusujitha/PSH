@@ -36,16 +36,9 @@ function CardLink({ to, className, children }) {
 
   const handleClick = (e) => {
     if (to?.startsWith("/")) {
-      // Internal route – prevent default <a> navigation
       e.preventDefault();
-      // SPA navigation
       navigate(to);
-      // Scroll to top after route change
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "smooth", // change to "auto" if you don't want animation
-      });
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
     }
   };
 
@@ -63,7 +56,6 @@ function CardLink({ to, className, children }) {
 export default function HomeCTAs({
   containerClass = "max-w-7xl mx-auto px-4 sm:px-6",
   gridClass = "grid-cols-1 md:grid-cols-4 gap-5 sm:gap-6",
-  imgHeightClass = "h-40 md:h-48", // kept for compatibility, not used
   cardMinH = "min-h-[190px]",
 }) {
   const container = {
@@ -85,7 +77,6 @@ export default function HomeCTAs({
 
   return (
     <section className="relative py-4 sm:py-8 md:py-8">
-      {/* soft hospital background */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-pink-50 via-white to-sky-50" />
 
       <div className={containerClass}>
@@ -109,67 +100,45 @@ export default function HomeCTAs({
               key={c.title}
               variants={item}
               whileHover={{
-                y: -5,
-                scale: 1.01,
-                boxShadow: "0 18px 40px -20px rgba(15,23,42,0.35)",
+                y: -8,
+                scale: 1.03,
+                boxShadow: "0 24px 60px -12px rgba(15,23,42,0.4)",
               }}
-              whileTap={{ scale: 0.985 }}
-              className={`group relative overflow-hidden rounded-2xl bg-white/95 
-                          ring-1 ring-pink-100 border-2 border-pink-400 
-                          ${cardMinH}`}
+              whileTap={{ scale: 0.98 }}
+              className={`group relative overflow-hidden rounded-2xl border-4 border-pink-500 bg-white ${cardMinH} transition-all duration-300`}
             >
-              {/* subtle top gradient bar */}
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-pink-400 via-rose-400 to-sky-400 opacity-70" />
+              {/* Light pink hover overlay */}
+              <motion.div
+                className="absolute inset-0 rounded-2xl bg-pink-50 opacity-0 pointer-events-none"
+                whileHover={{ opacity: 0.15 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              />
 
-              <CardLink to={c.to} className="block h-full">
-                {/* Header row: icon + label pill */}
-                <div className="flex h-full flex-col px-5 py-5 sm:px-6 sm:py-6">
-                  <div className="flex items-center justify-between gap-3">
-                    {/* icon in soft circle */}
-                    <div className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-pink-50 text-pink-600 border border-pink-100">
-                      {c.icon}
-                      <span className="pointer-events-none absolute inset-0 rounded-full bg-pink-500/5 group-hover:bg-pink-500/10 transition-colors" />
-                    </div>
+              {/* Left-to-right animated pink overlay */}
+<div className="absolute inset-0 rounded-2xl pointer-events-none
+  bg-gradient-to-r from-pink-100 via-pink-50 to-pink-400 
+  scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-1000 ease-out"></div>
 
-                    {/* small pill label */}
-                    <span className="inline-flex items-center rounded-full bg-pink-50 px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-pink-700 border border-pink-100">
-                      Patient Service
-                    </span>
-                  </div>
+  <CardLink to={c.to} className="block h-full relative z-10">
+  <div className="flex h-full flex-col justify-center items-center text-center px-5 py-5 sm:px-6 sm:py-6">
+    {/* Icon */}
+    <div className="flex items-center justify-center mb-4 h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-pink-50 text-pink-600 border border-pink-100">
+      {c.icon}
+    </div>
 
-                  {/* Title + description */}
-                  <div className="mt-4 flex-1">
-                    <h3 className="text-sm sm:text-base md:text-[17px] font-semibold text-gray-900 group-hover:text-pink-700 transition-colors">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      {c.desc}
-                    </p>
-                  </div>
+    {/* Title */}
+    <h3 className="text-lg sm:text-[17px] font-bold text-pink-700 group-hover:text-pink-900 transition-colors">
+      {c.title}
+    </h3>
 
-                  {/* Divider */}
-                  <div className="mt-4 h-px bg-gradient-to-r from-pink-100 via-pink-50 to-transparent" />
+    {/* Description */}
+    <p className="mt-2 text-sm sm:text-base text-gray-600 group-hover:text-gray-700 transition-colors">
+      {c.desc}
+    </p>
+  </div>
+</CardLink>
 
-                  {/* Footer CTA row */}
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <p className="text-[10px] sm:text-[11px] text-gray-500">
-                      Tap to open the detailed page for this service.
-                    </p>
 
-                    <span
-                      className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/60
-                                 px-3 py-1 text-[11px] sm:text-xs font-semibold text-pink-700
-                                 group-hover:bg-pink-600 group-hover:text-white group-hover:border-pink-600
-                                 transition-colors"
-                    >
-                      Go to page
-                      <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/70 text-[10px] group-hover:bg-white/15">
-                        →
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </CardLink>
             </motion.div>
           ))}
         </motion.div>
