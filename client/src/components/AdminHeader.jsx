@@ -42,7 +42,7 @@ export default function AdminHeader({
         {/* LEFT: Logo + Hospital name + Admin title */}
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           {/* Logo + Hospital Name (same style as main Header) */}
-          <Link to="/" className="flex items-center shrink-0">
+          <Link to="" className="flex items-center shrink-0">
             <img
               src={logoSrc}
               alt="Pavithra Speciality Hospital Logo"
