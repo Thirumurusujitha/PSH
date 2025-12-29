@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
 import cookieParser from "cookie-parser";
@@ -11,20 +10,21 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
+/* ===================== MIDDLEWARE ===================== */
 app.use(express.json());
 app.use(cookieParser());
 
-/* -------------------- CORS CONFIG -------------------- */
+/* ===================== CORS CONFIG ===================== */
 const allowedOrigins = [
-  process.env.DEV_FRONTEND_URL,   // e.g. http://localhost:5174
-  process.env.FRONTEND_URL        // e.g. https://www.sripriyarealestate.com
+  process.env.DEV_FRONTEND_URL,   // http://localhost:5174
+  process.env.FRONTEND_URL        // https://www.yourdomain.com
 ].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin) return callback(null, true); // Postman / Mobile apps
+      // Allow server-to-server, Postman, mobile apps
+      if (!origin) return callback(null, true);
 
       if (allowedOrigins.includes(origin)) {
         return callback(null, true);
@@ -38,44 +38,20 @@ app.use(
   })
 );
 
-// Handle preflight
+// Preflight support
 app.options("*", cors());
 
-/* -------------------- ROUTES -------------------- */
+/* ===================== ROUTES ===================== */
 app.use("/api/auth", authRoutes);
 app.use("/api/appointments", appointmentRoutes);
 
-// Route list logger
-function listRoutes(app) {
-  console.log("\n📌 Registered API Routes:");
-  app._router.stack.forEach((middleware) => {
-    if (middleware.route) {
-      const methods = Object.keys(middleware.route.methods)
-        .join(", ")
-        .toUpperCase();
-      console.log(`${methods} ${middleware.route.path}`);
-    } else if (middleware.name === "router") {
-      middleware.handle.stack.forEach((handler) => {
-        if (handler.route) {
-          const methods = Object.keys(handler.route.methods)
-            .join(", ")
-            .toUpperCase();
-          console.log(`${methods} ${handler.route.path}`);
-        }
-      });
-    }
-  });
-  console.log("────────────────────────────\n");
-}
-
-listRoutes(app);
-
-// Root route
+/* ===================== HEALTH CHECK ===================== */
+// Elastic Beanstalk uses this
 app.get("/", (_req, res) => {
-  res.send("Server is running successfully 🚀");
+  res.status(200).send("Server is running successfully 🚀");
 });
 
-// DB Status API
+// DB Status (optional, for debugging)
 app.get("/db-status", (_req, res) => {
   const state = mongoose.connection.readyState;
   const statusMap = {
@@ -87,17 +63,29 @@ app.get("/db-status", (_req, res) => {
   res.json({ database: statusMap[state], state });
 });
 
-/* -------------------- DATABASE + SERVER START -------------------- */
+/* ===================== SERVER START ===================== */
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
+
+/* ===================== DATABASE CONNECTION ===================== */
 mongoose
   .connect(process.env.MONGO_URI, {
     serverSelectionTimeoutMS: 10000,
   })
   .then(() => {
-    console.log("MongoDB connected successfully!");
-    const PORT = process.env.PORT || 5000;
-    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+    console.log("✅ MongoDB connected successfully");
   })
   .catch((err) => {
-    console.error("❌ Failed to connect MongoDB:", err);
-    process.exit(1);
+    console.error("❌ MongoDB connection failed:", err.message);
+    // ❗ DO NOT crash the app on EB
   });
+
+/* ===================== GRACEFUL SHUTDOWN ===================== */
+process.on("SIGTERM", async () => {
+  console.log("🛑 SIGTERM received. Closing MongoDB connection...");
+  await mongoose.connection.close();
+  process.exit(0);
+});
