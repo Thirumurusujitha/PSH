@@ -23,7 +23,7 @@ export default function AppointmentSuccess() {
           Your appointment request has been submitted. Our team will contact you shortly.
         </p>
         <p className="mt-4 text-sm text-gray-500">
-          You will be redirected to the appointment form shortly.
+          You are redirected to the Home page shortly.
         </p>
       </div>
     </div>
