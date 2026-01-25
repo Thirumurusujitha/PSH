@@ -69,8 +69,8 @@ function AppLayout() {
           element={<ObstetricsGynecology />}
         />
         <Route path="/doctors" element={<OurDoctors />} />
-        <Route path="/doctors/jahnavi" element={<Jahnavi />} />
-        <Route path="/doctors/rajesh" element={<Rajesh />} />
+        <Route path="/doctors/pavithra" element={<Jahnavi />} />
+        <Route path="/doctors/dinesh" element={<Rajesh />} />
         <Route path="/testimonials" element={<Testimonials />} />
         <Route path="/facilities" element={<Facilities />} />
         <Route path="/about" element={<AboutUs />} />

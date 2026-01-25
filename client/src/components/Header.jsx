@@ -255,8 +255,8 @@ export default function Header({
     
   ],
   doctors = [
-    { label: "Dr. A Dinesh Reddy", href: "/doctors/rajesh" },
-    { label: "Dr. T Pavithra Reddy", href: "/doctors/jahnavi" },
+    { label: "Dr. A Dinesh Reddy", href: "/doctors/dinesh" },
+    { label: "Dr. T Pavithra Reddy", href: "/doctors/pavithra" },
   ],
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);

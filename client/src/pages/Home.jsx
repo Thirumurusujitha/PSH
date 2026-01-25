@@ -19,16 +19,16 @@ const tr = (d, extra = {}) => ({
 
 /* ------------ Reusable animation presets ------------ */
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 1, y: 24 },
   animate: {
     opacity: 1,
-    y: 0,
+    y: 1,
     transition: tr(0.6),
   },
 };
 
 const fadeIn = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   animate: {
     opacity: 1,
     transition: tr(0.6),
@@ -36,7 +36,7 @@ const fadeIn = {
 };
 
 const zoomIn = {
-  initial: { opacity: 0, scale: 0.96 },
+  initial: { opacity: 1, scale: 0.96 },
   animate: {
     opacity: 1,
     scale: 1,

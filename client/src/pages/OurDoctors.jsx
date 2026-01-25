@@ -9,7 +9,7 @@ export default function OurDoctors() {
       description:
         "Dr. Pavithra Reddy specializes in high-risk pregnancies, advanced gynecological surgeries, and women's wellness care. She ensures personalized treatment plans for each patient with compassion and precision.",
       img: "/photos/Pavithra.jpeg",
-      link: "/doctors/jahnavi",
+      link: "/doctors/pavitra",
     },
     {
       name: "Dr. A Dinesh Reddy",
@@ -17,7 +17,7 @@ export default function OurDoctors() {
       description:
         "Dr. Dinesh Reddy brings extensive experience in child health, preventive care, and neonatal medicine. He focuses on holistic development and ensures the best for your little ones.",
       img: "/photos/Dinesh _doctor.jpeg",
-      link: "/doctors/rajesh",
+      link: "/doctors/dinesh",
     },
   ];
 

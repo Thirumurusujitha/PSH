@@ -17,7 +17,8 @@ app.use(cookieParser());
 /* ===================== CORS CONFIG ===================== */
 const allowedOrigins = [
   process.env.DEV_FRONTEND_URL,  // your Vite dev server
-  process.env.FRONTEND_URL        // production URL
+  process.env.FRONTEND_URL,
+  process.env.FRONTEND_URL_WWW
 ].filter(Boolean);
 
 app.use(

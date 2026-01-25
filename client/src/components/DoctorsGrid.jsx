@@ -32,19 +32,7 @@ const DOCTORS = [
     role: "Pediatric Intensivist & Neonatologist & Founding Director",
     qualification: "MBBs, DCH, DNB(pediatrics, FPIC)",
     img: "/photos/Dinesh _doctor.jpeg",
-  },
-  // {
-  //   name: "Dr. J. Rajashekar Reddy",
-  //   role: "Consultant General Physician & Diabetologist",
-  //   qualification: "MBBS, MD (General Medicine)",
-  //   img: "/photos/doc3.png",
-  // },
-  // {
-  //   name: "Dr. Anitha Prasad",
-  //   role: "Consultant Pulmonologist & Sleep Medicine Specialist",
-  //   qualification: "MBBS, DNB",
-  //   img: "/photos/doc4.webp",
-  // },
+  }
 ];
 
 const FALLBACK = "/images/doctors/placeholder.jpg";

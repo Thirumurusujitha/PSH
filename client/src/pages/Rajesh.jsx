@@ -24,13 +24,27 @@ export default function DineshReddy() {
           <img
             src="/photos/Dinesh _doctor.jpeg"
             alt="Dr. A Dinesh Reddy"
-            className="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover
-                       shadow-[0_18px_40px_-18px_rgba(236,72,153,0.45)]
-                       ring-2 ring-pink-100 transition-transform duration-300
-                       group-hover:scale-[1.04] group-hover:rotate-[1.5deg] active:scale-[0.98]"
+            className="
+  w-52 h-52                /* Mobile (larger) */
+  sm:w-60 sm:h-60
+  md:w-72 md:h-72
+  lg:w-80 lg:h-80
+
+  rounded-full
+  object-center
+
+  shadow-[0_18px_40px_-18px_rgba(236,72,153,0.45)]
+  ring-2 ring-pink-100
+
+  transition-transform duration-300 ease-out
+  group-hover:scale-105
+  group-hover:rotate-1
+  active:scale-95
+"
+
           />
           {/* soft glow on hover */}
-          <span className="pointer-events-none absolute inset-0 rounded-full
+          <span className="ointer-events-none absolute inset-0 rounded-full
                            shadow-[0_0_0_0_rgba(236,72,153,0)]
                            group-hover:shadow-[0_0_40px_0_rgba(236,72,153,0.35)]
                            transition-shadow duration-300" />

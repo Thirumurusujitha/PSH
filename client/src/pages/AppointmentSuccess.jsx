@@ -7,7 +7,7 @@ export default function AppointmentSuccess() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate("/appointment"); // redirect after 5 seconds
+      navigate("/"); // redirect after 5 seconds
     }, 5000);
 
     return () => clearTimeout(timer);

@@ -24,7 +24,7 @@ export default function PavithraReddy() {
           <img
             src="/photos/Pavithra.jpeg"
             alt="Dr. T Pavithra Reddy"
-            className="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover
+            className="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover object-center
                        shadow-[0_18px_40px_-18px_rgba(236,72,153,0.45)]
                        ring-2 ring-pink-100 transition-transform duration-300
                        group-hover:scale-[1.04] group-hover:rotate-[1.5deg] active:scale-[0.98]"
