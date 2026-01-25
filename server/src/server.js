@@ -44,8 +44,8 @@ app.use(
 app.options("*", cors());
 
 /* ===================== ROUTES ===================== */
-app.use("/api/auth", authRoutes);
-app.use("/api/appointments", appointmentRoutes);
+app.use("/auth", authRoutes);
+app.use("/appointments", appointmentRoutes);
 
 /* ===================== HEALTH CHECK ===================== */
 app.get("/", (_req, res) => {
