@@ -111,7 +111,8 @@ export default function Appointment() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.4fr]">
             {/* LEFT: Info panel (pink gradient only) */}
-            <div className="relative bg-gradient-to-br from-pink-700 via-pink-600 to-pink-500 text-pink-50 px-5 py-6 sm:px-6 sm:py-7 md:px-7 md:py-8">
+            <div className="relative bg-gradient-to-br from-pink-600 via-pink-500 to-pink-400
+ text-pink-50 px-5 py-6 sm:px-6 sm:py-7 md:px-7 md:py-8">
               {/* subtle overlay pattern */}
               <div className="pointer-events-none absolute inset-0 opacity-[0.08] bg-[radial-gradient(circle_at_0_0,_white,transparent_60%),_radial-gradient(circle_at_100%_100%,_white,transparent_60%)]" />
               <div className="relative space-y-6">
@@ -257,7 +258,7 @@ export default function Appointment() {
                 {/* Email */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-gray-700 uppercase tracking-[0.1em]">
-                    Email (optional)
+                    Email 
                   </label>
                   <input
                     type="email"
@@ -303,9 +304,15 @@ export default function Appointment() {
                       <option>9:00 AM - 10:00 AM</option>
                       <option>10:00 AM - 11:00 AM</option>
                       <option>11:00 AM - 12:00 PM</option>
+                      <option>12:00 PM - 1:00 PM</option>
+                      <option>1:00 PM - 2:00 PM</option>
+                      <option>2:00 PM - 3:00 PM</option>
+                      <option>3:00 PM - 4:00 PM</option>
                       <option>4:00 PM - 5:00 PM</option>
                       <option>5:00 PM - 6:00 PM</option>
+                      <option>6:00 PM - 7:00 PM</option>
                       <option>7:00 PM - 8:00 PM</option>
+                      <option>8:00 PM - 9:00 PM</option>
                     </select>
                   </div>
                 </div>
@@ -313,7 +320,7 @@ export default function Appointment() {
                 {/* Department */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-gray-700 uppercase tracking-[0.1em]">
-                    Department<span className="text-pink-500">*</span>
+                    Speciality<span className="text-pink-500">*</span>
                   </label>
                   <select
                     name="department"
@@ -322,11 +329,15 @@ export default function Appointment() {
                     onChange={handleChange}
                     className="border border-gray-200 rounded-xl px-3.5 py-2.5 w-full text-sm outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300 transition bg-white"
                   >
-                    <option value="">Select Department</option>
-                    <option>Orthopedics</option>
-                    <option>Gynecology</option>
+                    <option value="">Select Speciality</option>
                     <option>Pediatrics</option>
+                    <option>Obstetrics and Gynecology</option>
+                    <option>Radiology</option>
                     <option>General Medicine</option>
+                    <option>General Surgery</option>
+                    <option>Pediatric Surgery</option>
+                    <option>Plastic Surgery</option>
+                    <option>Orthopedics</option>
                     <option>Others</option>
                   </select>
                 </div>

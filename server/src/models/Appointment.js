@@ -11,12 +11,14 @@ const appointmentSchema = new Schema(
     department: {
       type: String,
       enum: [
-        "Cardiology",
-        "Neurology",
-        "Orthopedics",
-        "Gynecology",
         "Pediatrics",
+        "Obstetrics and Gynecology",
+        "Radiology",
         "General Medicine",
+        "General Surgery",
+        "Pediatric Surgery",
+        "Plastic Surgery",
+        "Orthopedics",
         "Others",
       ],
       default: "General Medicine",

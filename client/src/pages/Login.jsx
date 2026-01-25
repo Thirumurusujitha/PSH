@@ -122,6 +122,7 @@ const AdminLogin = () => {
   <input
     type={showPassword ? "text" : "password"}
     name="password"
+    placeholder="enter your password"
     value={form.password}
     onChange={onChange}
     required

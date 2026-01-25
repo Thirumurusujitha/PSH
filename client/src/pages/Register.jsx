@@ -145,6 +145,7 @@ const AdminRegister = () => {
     <input
       type={showPassword ? "text" : "password"}
       name="password"
+      placeholder="set your password"
       value={form.password}
       onChange={onChange}
       minLength={6}
