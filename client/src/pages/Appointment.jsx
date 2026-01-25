@@ -164,7 +164,7 @@ export default function Appointment() {
                   <div className="rounded-2xl bg-white/10 px-3 py-2.5 border border-white/15">
                     <p className="font-semibold">OP Timings</p>
                     <p className="mt-0.5 text-pink-50/90">
-                      Mon – Sat, 9:00 AM to 8:00 PM
+                      Mon – Sat, 9:00 AM to 9:00 PM
                     </p>
                   </div>
                   <div className="rounded-2xl bg-white/10 px-3 py-2.5 border border-white/15">
@@ -257,7 +257,7 @@ export default function Appointment() {
                 {/* Email */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-gray-700 uppercase tracking-[0.1em]">
-                    Email (optional)
+                    Email 
                   </label>
                   <input
                     type="email"
@@ -303,8 +303,13 @@ export default function Appointment() {
                       <option>9:00 AM - 10:00 AM</option>
                       <option>10:00 AM - 11:00 AM</option>
                       <option>11:00 AM - 12:00 PM</option>
+                      <option>12:00 AM - 1:00 PM</option>
+                      <option>1:00 AM - 2:00 PM</option>
+                      <option>2:00 AM - 3:00 PM</option>
+                      <option>3:00 AM - 4:00 PM</option>
                       <option>4:00 PM - 5:00 PM</option>
                       <option>5:00 PM - 6:00 PM</option>
+                      <option>7:00 PM - 8:00 PM</option>
                       <option>7:00 PM - 8:00 PM</option>
                     </select>
                   </div>
@@ -323,13 +328,14 @@ export default function Appointment() {
                     className="border border-gray-200 rounded-xl px-3.5 py-2.5 w-full text-sm outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300 transition bg-white"
                   >
                     <option value="">Select Department</option>
-                    <option>Cardiology</option>
-                    <option>Neurology</option>
-                    <option>Orthopedics</option>
-                    <option>Gynecology</option>
                     <option>Pediatrics</option>
+                    <option>Obstetrics and Gynecology</option>
+                    <option>Radiology</option>
                     <option>General Medicine</option>
-                    <option>Others</option>
+                    <option>General Surgery</option>
+                    <option>Pediatric Surgery</option>
+                    <option>Plastic Surgery</option>
+                    <option>Orthopedics</option>
                   </select>
                 </div>
 

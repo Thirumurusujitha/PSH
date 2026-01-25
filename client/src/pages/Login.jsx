@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { loginApi } from "../api/authApi";
 import { useAuth } from "../context/AuthContext";
+import { FiEye, FiEyeOff } from "react-icons/fi";
+
 
 const AdminLogin = () => {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -11,6 +13,7 @@ const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { login } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
 
   const onChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -116,15 +119,31 @@ const AdminLogin = () => {
                 Password
               </label>
               <div className="relative group">
-                <input
-                  type="password"
-                  name="password"
-                  value={form.password}
-                  onChange={onChange}
-                  required
-                  className="w-full rounded-xl border border-pink-100 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100 group-hover:border-pink-200"
-                />
-              </div>
+  <input
+    type={showPassword ? "text" : "password"}
+    name="password"
+    value={form.password}
+    onChange={onChange}
+    required
+    className="w-full rounded-xl border border-pink-100 bg-white
+               px-3 py-2.5 pr-10 text-sm text-gray-800
+               outline-none transition
+               focus:border-pink-400 focus:ring-2 focus:ring-pink-100
+               group-hover:border-pink-200"
+  />
+
+  {/* Eye toggle */}
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-3 top-1/2 -translate-y-1/2
+               text-gray-400 hover:text-pink-600 transition"
+    aria-label={showPassword ? "Hide password" : "Show password"}
+  >
+    {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+  </button>
+</div>
+
               <p className="mt-1 text-[11px] text-gray-500">
                 Use the admin credentials shared by the super admin.
               </p>

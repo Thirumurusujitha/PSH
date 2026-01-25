@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { registerApi } from "../api/authApi";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { Eye, EyeOff } from "lucide-react"; // or react-icons if you prefer
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 const AdminRegister = () => {
   const [form, setForm] = useState({
@@ -15,6 +15,8 @@ const AdminRegister = () => {
   const [err, setErr] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
 
   const navigate = useNavigate();
   const { login } = useAuth(); // not used now, but you can remove if unused
@@ -134,20 +136,33 @@ const AdminRegister = () => {
             </div>
 
             {/* Password */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-pink-900/80">
-                Password (min 6 characters)
-              </label>
-              <input
-                type="password"
-                name="password"
-                value={form.password}
-                onChange={onChange}
-                minLength={6}
-                required
-                className="w-full rounded-xl border border-pink-100 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100 hover:border-pink-200"
-              />
-            </div>
+<div className="space-y-1.5">
+  <label className="text-xs font-semibold text-pink-900/80">
+    Password (min 6 characters)
+  </label>
+
+  <div className="relative">
+    <input
+      type={showPassword ? "text" : "password"}
+      name="password"
+      value={form.password}
+      onChange={onChange}
+      minLength={6}
+      required
+      className="w-full rounded-xl border border-pink-100 bg-white px-3 py-2.5 pr-10 text-sm text-gray-800 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-100 hover:border-pink-200"
+    />
+
+    {/* Eye Icon */}
+    <button
+      type="button"
+      onClick={() => setShowPassword(!showPassword)}
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-pink-600"
+    >
+      {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+    </button>
+  </div>
+</div>
+
 
             {/* Submit */}
             <button
