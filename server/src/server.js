@@ -1,10 +1,10 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
-import cookieParser from "cookie-parser";
-import mongoose from "mongoose";
+import { connectDB } from "./config/db.js"; // ← import
 
 dotenv.config();
 
@@ -16,29 +16,30 @@ app.use(cookieParser());
 
 /* ===================== CORS CONFIG ===================== */
 const allowedOrigins = [
-  process.env.DEV_FRONTEND_URL,   // http://localhost:5174
-  process.env.FRONTEND_URL        // https://www.yourdomain.com
+  process.env.DEV_FRONTEND_URL,  // your Vite dev server
+  process.env.FRONTEND_URL        // production URL
 ].filter(Boolean);
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow server-to-server, Postman, mobile apps
+    origin: function(origin, callback) {
+      console.log("Incoming request origin:", origin);
+
       if (!origin) return callback(null, true);
 
       if (allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      return callback(new Error("Not allowed by CORS"));
+      console.warn(`Blocked by CORS: ${origin}`);
+      callback(new Error("Not allowed by CORS"));
     },
-    credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
   })
 );
 
-// Preflight support
 app.options("*", cors());
 
 /* ===================== ROUTES ===================== */
@@ -46,12 +47,10 @@ app.use("/api/auth", authRoutes);
 app.use("/api/appointments", appointmentRoutes);
 
 /* ===================== HEALTH CHECK ===================== */
-// Elastic Beanstalk uses this
 app.get("/", (_req, res) => {
   res.status(200).send("Server is running successfully 🚀");
 });
 
-// DB Status (optional, for debugging)
 app.get("/db-status", (_req, res) => {
   const state = mongoose.connection.readyState;
   const statusMap = {
@@ -66,26 +65,7 @@ app.get("/db-status", (_req, res) => {
 /* ===================== SERVER START ===================== */
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
-});
-
-/* ===================== DATABASE CONNECTION ===================== */
-mongoose
-  .connect(process.env.MONGO_URI, {
-    serverSelectionTimeoutMS: 10000,
-  })
-  .then(() => {
-    console.log("✅ MongoDB connected successfully");
-  })
-  .catch((err) => {
-    console.error("❌ MongoDB connection failed:", err.message);
-    // ❗ DO NOT crash the app on EB
-  });
-
-/* ===================== GRACEFUL SHUTDOWN ===================== */
-process.on("SIGTERM", async () => {
-  console.log("🛑 SIGTERM received. Closing MongoDB connection...");
-  await mongoose.connection.close();
-  process.exit(0);
+  await connectDB(); // ← call the DB connection here
 });
