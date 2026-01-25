@@ -143,10 +143,6 @@ const AdminLogin = () => {
     {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
   </button>
 </div>
-
-              <p className="mt-1 text-[11px] text-gray-500">
-                Use the admin credentials shared by the super admin.
-              </p>
             </div>
 
             {/* Login button */}
