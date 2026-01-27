@@ -22,7 +22,7 @@ const stagger = { animate: { transition: { staggerChildren: 0.08 } } };
 /* ---- Data ---- */
 const DOCTORS = [
   {
-    name: "Dr. T. Pavithra",
+    name: "Dr. T. Pavithra Reddy",
     role: "Interventional Consultant Radiologist & Founding Director",
     qualification: "MBBS, MD (Radiodiagnosis)",
     img: "/photos/Pavithra.jpeg",
