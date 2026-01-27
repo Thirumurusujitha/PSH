@@ -188,7 +188,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="text-pink-700 font-semibold hover:text-pink-800"
             >
-              @Rajesh Thoti
+              @Chintha Harshitha
             </a>
           </p>
         </motion.div>
