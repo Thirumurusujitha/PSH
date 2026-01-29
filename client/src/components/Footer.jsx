@@ -181,16 +181,39 @@ export default function Footer() {
         >
           <p>© {new Date().getFullYear()} Pavithra Speciality Hospital</p>
           <p>
-            Designed & Developed by{" "}
-            <a
-              href=" "
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-pink-700 font-semibold hover:text-pink-800"
-            >
-              @Rajesh Thoti
-            </a>
-          </p>
+  © Designed & Developed by{" "}
+  <a
+    href="https://www.linkedin.com/in/thoti-rajesh-ba4269298"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="
+      relative
+      text-pink-700
+      font-semibold
+      hover:text-pink-800
+      focus:text-pink-800
+      active:text-pink-800
+
+      after:content-['']
+      after:absolute
+      after:left-0
+      after:-bottom-1
+      after:h-[2px]
+      after:w-0
+      after:bg-pink-700
+      after:transition-all
+      after:duration-300
+      after:ease-in-out
+
+      hover:after:w-full
+      focus:after:w-full
+      active:after:w-full
+    "
+  >
+    Rajesh Thoti
+  </a>
+</p>
+
         </motion.div>
       </motion.div>
     </motion.footer>
