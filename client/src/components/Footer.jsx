@@ -191,9 +191,6 @@ export default function Footer() {
       text-pink-700
       font-semibold
       hover:text-pink-800
-      focus:text-pink-800
-      active:text-pink-800
-
       after:content-['']
       after:absolute
       after:left-0
@@ -204,16 +201,12 @@ export default function Footer() {
       after:transition-all
       after:duration-300
       after:ease-in-out
-
       hover:after:w-full
-      focus:after:w-full
-      active:after:w-full
     "
   >
     Rajesh Thoti
   </a>
 </p>
-
         </motion.div>
       </motion.div>
     </motion.footer>
